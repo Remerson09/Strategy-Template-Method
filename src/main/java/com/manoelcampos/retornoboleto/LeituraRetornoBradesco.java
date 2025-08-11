@@ -12,15 +12,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LeituraRetornoBradesco implements LeituraRetorno {
-    private final File arquivo;
-    public LeituraRetornoBradesco(File arquivo) {
-        this.arquivo =arquivo;
+    public LeituraRetornoBradesco() {
     }
 
     @Override
-    public List<Boleto> lerArquivo(URI caminhoArquivo) {
+    public List<Boleto> lerArquivo(String nomeArquivo) {
         try {
-            List<String> linhas = Files.readAllLines(Paths.get(caminhoArquivo));
+            List<String> linhas = Files.readAllLines(Paths.get(nomeArquivo));
             List<Boleto> boletos = new ArrayList<>();
 
             for (String linha : linhas) {

@@ -14,25 +14,21 @@ import java.util.function.Function;
  *
  * @author Manoel Campos da Silva Filho
  */
+import java.io.File;
+import java.net.URI;
+import java.util.Scanner;
+import java.util.function.Function;
+
 public class Principal {
     public static void main(String[] args) {
-        // Definir o diretório onde os arquivos estão localizados
-        File diretorio = new File("src/main/resources/");
+        System.out.println("Lendo arquivo do Banco do Brasil");
+        ProcessadorBoletos processadorBB = new ProcessadorBoletos(new LeituraRetornoBancoBrasil());
+        processadorBB.processar("banco-brasil-1.csv");
 
-        // Processar arquivos do Banco do Brasil
-        processarArquivos(diretorio, "banco-brasil", LeituraRetornoBancoBrasil::new);
-
-        // Processar arquivos do Bradesco
-        processarArquivos(diretorio, "bradesco", LeituraRetornoBradesco::new);
-    }
-
-    private static void processarArquivos(File diretorio, String identificadorBanco, Function<File, LeituraRetorno> leituraRetornoFactory) {
-        for (File arquivo : diretorio.listFiles()) {
-            if (arquivo.getName().contains(identificadorBanco)) {
-                LeituraRetorno leituraRetorno = leituraRetornoFactory.apply(arquivo);
-                ProcessadorBoletos processador = new ProcessadorBoletos(leituraRetorno);
-                processador.processar(arquivo.toURI());
-            }
-        }
+        System.out.println("\nLendo arquivo do Bradesco");
+        ProcessadorBoletos processadorBradesco = new ProcessadorBoletos(new LeituraRetornoBradesco());
+        processadorBradesco.processar("bradesco-1.csv");
     }
 }
+
+

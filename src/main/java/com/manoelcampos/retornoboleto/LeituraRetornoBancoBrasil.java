@@ -17,41 +17,32 @@ import java.util.List;
  *
  * @author Manoel Campos da Silva Filho
  */
- // tag::class-start[]
+// tag::class-start[]
 public class LeituraRetornoBancoBrasil implements LeituraRetorno {
-    private File arquivo;
-
-    public LeituraRetornoBancoBrasil(File arquivo) {
-        this.arquivo = arquivo;
+    public LeituraRetornoBancoBrasil() {
     }
+
     @Override
-    public List<Boleto> lerArquivo(final URI caminhoArquivo) {
+    public List<Boleto> lerArquivo(final String nomeArquivo) {
         try {
-            var listaLinhas = Files.readAllLines(Paths.get(caminhoArquivo));
+            var listaLinhas = Files.readAllLines(Paths.get(nomeArquivo));
             final var listaBoletos = new ArrayList<Boleto>();
             for (String linha : listaLinhas) {
                 final String[] vetor = linha.split(";");
                 final var boleto = new Boleto();
                 boleto.setId(Integer.parseInt(vetor[0]));
                 boleto.setCodBanco(vetor[1]);
-                // end::class-start[]
-                
                 boleto.setDataVencimento(LocalDate.parse(vetor[2], FORMATO_DATA));
                 boleto.setDataPagamento(LocalDate.parse(vetor[3], FORMATO_DATA).atTime(0, 0, 0));
-
                 boleto.setCpfCliente(vetor[4]);
                 boleto.setValor(Double.parseDouble(vetor[5]));
                 boleto.setMulta(Double.parseDouble(vetor[6]));
                 boleto.setJuros(Double.parseDouble(vetor[7]));
-
-                // tag::class-end[]
                 listaBoletos.add(boleto);
             }
-
             return listaBoletos;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
     }
 }
- // end::class-end[]

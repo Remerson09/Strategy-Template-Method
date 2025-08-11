@@ -1,6 +1,5 @@
 package com.manoelcampos.retornoboleto;
 
-import java.net.URI;
 import java.util.List;
 
 /**
@@ -12,6 +11,7 @@ import java.util.List;
  *
  * @author Manoel Campos da Silva Filho
  */
+
 public class ProcessadorBoletos {
     private LeituraRetorno leituraRetorno;
 
@@ -23,11 +23,12 @@ public class ProcessadorBoletos {
         this.leituraRetorno = leituraRetorno;
     }
 
-    public void processar(URI caminhoArquivo) {
+    public void processar(String nomeArquivo) {
         System.out.println("Processando boletos...");
-        List<Boleto> boletos = leituraRetorno.lerArquivo(caminhoArquivo);
+        List<Boleto> boletos = leituraRetorno.lerArquivo(nomeArquivo);
         for (Boleto boleto : boletos) {
             System.out.println(boleto);
         }
     }
 }
+
